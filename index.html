@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Viewport yang benar + dukung notch (viewport-fit) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <title>Mobile App Layout</title>
+    <meta
+      name="description"
+      content="Aplikasi mobile-first berbasis Quasar + Vue dengan dukungan offline."
+    />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Theme color dinamis (naikkan PWA score) -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121212" />
+
+    <!-- PWA: manifest + icon maskable -->
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
+    <!-- (pastikan dua ikon ini ada di public/) -->
+    <link rel="icon" href="/icons/icon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/icons/maskable-512.png"
+      sizes="512x512"
+      purpose="maskable"
+    />
+
+    <!-- iOS PWA meta (standalone, status bar) -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Mobile App" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <!-- Prefetch koneksi Google Fonts agar CSS render lebih cepat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Material Icons + Roboto dengan display=swap (hindari FOIT) -->
+    <!-- Trik preload stylesheet: non-blocking -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/icon?family=Material+Icons&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/icon?family=Material+Icons&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <!-- Quasar CSS via CDN (OK untuk dev). Untuk produksi, lebih baik pakai bundle lokal Vite -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://cdn.jsdelivr.net/npm/quasar@2.10.2/dist/quasar.min.css"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link
+        href="https://cdn.jsdelivr.net/npm/quasar@2.10.2/dist/quasar.min.css"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <!-- Critical styles kecil (inline) agar First Paint cepat) -->
+    <style>
+      :root {
+        --container-max: 600px;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family:
+          Roboto,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Helvetica,
+          Arial,
+          'Apple Color Emoji',
+          'Segoe UI Emoji';
+        background-color: #f5f5f5;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+      }
+      .q-layout {
+        max-width: var(--container-max);
+        margin: 0 auto;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+      }
+      .q-drawer {
+        background-color: #f8f9fa;
+      }
+      .q-item {
+        border-bottom: 1px solid #e0e0e0;
+      }
+      .q-footer {
+        background: linear-gradient(45deg, #1976d2, #2196f3);
+      }
+      .demo-content {
+        padding: 20px;
+        min-height: 300px;
+      }
+      .q-tab__icon {
+        font-size: 24px;
+      }
+
+      /* Respect reduced motion (kurangi animasi → skor a11y) */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="app" aria-live="polite"></div>
+
+    <!-- Vite auto-splits dan men-defer module scripts; tidak blocking -->
+    <script type="module" src="/src/main.js"></script>
+
+    <!-- (Opsional) fallback register SW jika kamu tidak pakai VitePWA injectRegister -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          // Jika kamu memakai VitePWA dengan injectRegister: 'auto', hapus block ini
+          navigator.serviceWorker.register('/sw.js').catch(() => {})
+        })
+      }
+    </script>
+    <noscript>Harap aktifkan JavaScript untuk pengalaman terbaik.</noscript>
+  </body>
+</html>
